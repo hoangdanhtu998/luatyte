@@ -26,6 +26,16 @@
 </style>
 <style>
   .home-split{display:block;max-width:100%;margin:0 auto}
+  .anim-room{position:relative;width:100%;max-width:640px;height:300px;margin:12px auto;background:#171b39;border:1px solid #39374f;border-radius:12px;overflow:hidden}
+  .anim-floor{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(#1b1d2e,#11101d)}
+  .anim-bed,.anim-chair{position:absolute;image-rendering:pixelated;pointer-events:none}
+  .anim-bed{width:44%;left:6%;bottom:52px;animation:anim-breathe 3.2s ease-in-out infinite}
+  .anim-chair{width:28%;right:8%;bottom:52px;animation:anim-sway 4s ease-in-out infinite;transform-origin:50% 100%}
+  .anim-glow{position:absolute;left:6%;bottom:44px;width:44%;height:22px;background:radial-gradient(closest-side,#fca31166,transparent);animation:anim-glow 3.2s ease-in-out infinite}
+  @keyframes anim-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes anim-sway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(1.2deg)}}
+  @keyframes anim-glow{0%,100%{opacity:.35}50%{opacity:.8}}
+  @media (prefers-reduced-motion: reduce){.anim-bed,.anim-chair,.anim-glow{animation:none}}
   .split-scene{max-width:900px;margin:0 auto}
   .split-scene #home-scene{max-width:900px !important}
   .split-panel{display:none;margin-top:14px;text-align:left}
@@ -94,6 +104,12 @@
         <p class="hint">Nâng thiết bị để tăng thưởng mỗi ca và thu nhập thụ động. Đào tạo nhân viên để tăng thu nhập, đạt cấp 4 và cấp 7 có thêm phụ tá. Phòng mới cần đủ cấp chuyên môn.</p>
         <div class="shop" id="staff"></div>
       </aside>
+    </div>
+    <div class="anim-room" aria-hidden="true">
+      <div class="anim-floor"></div>
+      <div class="anim-glow"></div>
+      <img class="anim-bed" src="assets/clinic/obj2_bed.png" alt="">
+      <img class="anim-chair" src="assets/clinic/obj3_chair.png" alt="">
     </div>
     <h2 style="margin-top:4px">Phòng khám</h2>
     <div id="login-box" class="loginbox hidden"></div>
