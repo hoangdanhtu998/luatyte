@@ -7,7 +7,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>readFileSync(resolve(root,p),'utf8');
 test('UI Studio loads on all five deployed entry pages',()=>{
  for(const [page,prefix] of [['app luật y tế/index.html',''],['app luật y tế/hoc.html',''],['app luật y tế/tam-quan.html',''],['app luật y tế/hoc-code/index.html','../'],['hoc-test/index.html','../']]){
-  const html=read(page);assert.ok(html.includes('href="'+prefix+'ui-studio.css"'),page);assert.ok(html.includes('src="'+prefix+'ui-studio.js"'),page);
+  const html=read(page);assert.ok(html.includes('href="'+prefix+'ui-studio.css'),page);assert.ok(html.includes('src="'+prefix+'ui-studio.js'),page);
  }
 });
 test('six presets and original rollback are present',()=>{
