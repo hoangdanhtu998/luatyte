@@ -162,3 +162,26 @@ html[data-ui-studio="rpg"]:not([data-ui-studio="legacy"]) .stat::before{content:
 html[data-ui-studio="minimal"]:not([data-ui-studio="legacy"]) .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 html[data-ui-studio="minimal"]:not([data-ui-studio="legacy"]) .stat{background:transparent;border:0;text-align:center;box-shadow:none}
 }
+
+/* Lesson pages: layout per preset. Tam Quan uses a real two-column .lesson grid; Triết học and Đạo đức use a flat structure, so only their card, frame and width styles change. */
+@media screen and (min-width:960px){
+html[data-ui-studio="bento"]:not([data-ui-studio="legacy"]) .lesson{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start}
+html[data-ui-studio="bento"]:not([data-ui-studio="legacy"]) .lesson .toc{position:sticky;top:16px;border-radius:16px;padding:14px}
+html[data-ui-studio="developer"]:not([data-ui-studio="legacy"]) .lesson{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0;align-items:start}
+html[data-ui-studio="developer"]:not([data-ui-studio="legacy"]) .lesson .toc{position:sticky;top:0;border:0;border-right:1px solid var(--ui-rule);border-radius:0;min-height:100vh}
+html[data-ui-studio="developer"]:not([data-ui-studio="legacy"]) .lesson>:not(.toc){padding-left:28px;font-family:ui-monospace,Consolas,monospace}
+html[data-ui-studio="cyberpunk"]:not([data-ui-studio="legacy"]) .lesson{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
+html[data-ui-studio="cyberpunk"]:not([data-ui-studio="legacy"]) .lesson .toc{position:sticky;top:16px;border:1px solid var(--ui-accent);border-radius:0;box-shadow:0 0 18px #00e5ff26}
+}
+html[data-ui-studio="notion"]:not([data-ui-studio="legacy"]) .lesson{display:block}
+html[data-ui-studio="notion"]:not([data-ui-studio="legacy"]) .lesson .toc{position:static;max-height:none;border:0;border-bottom:1px solid var(--ui-rule);border-radius:0;padding:0 0 12px}
+html[data-ui-studio="notion"]:not([data-ui-studio="legacy"]) .lesson>:not(.toc){max-width:760px;margin-inline:auto}
+html[data-ui-studio="rpg"]:not([data-ui-studio="legacy"]) .lesson{display:block}
+html[data-ui-studio="rpg"]:not([data-ui-studio="legacy"]) .lesson .toc{position:static;display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0 0 16px;max-height:none}
+html[data-ui-studio="rpg"]:not([data-ui-studio="legacy"]) .lesson>:not(.toc){border-left:3px dashed var(--ui-accent);padding-left:24px}
+html[data-ui-studio="bento"]:not([data-ui-studio="legacy"]) .triet .reader{border-radius:16px}
+html[data-ui-studio="bento"]:not([data-ui-studio="legacy"]) .triet .toc{border-radius:16px;padding:14px;border:1px solid var(--ui-rule)}
+html[data-ui-studio="developer"]:not([data-ui-studio="legacy"]) .triet :is(h1,h2){font-family:ui-monospace,Consolas,monospace}
+html[data-ui-studio="cyberpunk"]:not([data-ui-studio="legacy"]) .triet .toc{border:1px solid var(--ui-accent);border-radius:0;box-shadow:0 0 18px #00e5ff26}
+html[data-ui-studio="rpg"]:not([data-ui-studio="legacy"]) .triet .reader{border-left:3px dashed var(--ui-accent);padding-left:24px}
+html[data-ui-studio="notion"]:not([data-ui-studio="legacy"]) .triet .reader,html[data-ui-studio="minimal"]:not([data-ui-studio="legacy"]) .triet .reader{max-width:760px;margin-inline:auto}
