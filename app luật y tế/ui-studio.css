@@ -145,3 +145,20 @@ html[data-ui-studio]:not([data-ui-studio="legacy"]) .hub-main{padding-inline:12p
 html[data-ui-studio]:not([data-ui-studio="legacy"]) .ecosystem-banner{grid-template-columns:minmax(0,1fr)}
 }
 }
+
+/* Home layouts per preset (mockup-matched). Scoped to the stats/stat blocks only. */
+@media screen {
+html[data-ui-studio="bento"] .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+html[data-ui-studio="bento"] .stat{min-height:120px;border-radius:20px}
+html[data-ui-studio="developer"] .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--ui-rule);border-radius:12px;overflow:hidden}
+html[data-ui-studio="developer"] .stat{border:0;border-right:1px solid var(--ui-rule);border-radius:0}
+html[data-ui-studio="developer"] .stat b{font-family:ui-monospace,Consolas,monospace}
+html[data-ui-studio="cyberpunk"] .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+html[data-ui-studio="cyberpunk"] .stat{border-radius:0;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));box-shadow:0 0 18px #00e5ff26}
+html[data-ui-studio="cyberpunk"] .stat b{text-shadow:0 0 12px #00e5ff99}
+html[data-ui-studio="rpg"] .stats{grid-template-columns:1fr;gap:14px;border-left:3px dashed var(--ui-accent);padding-left:24px}
+html[data-ui-studio="rpg"] .stat{position:relative}
+html[data-ui-studio="rpg"] .stat::before{content:"";position:absolute;left:-31px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--ui-accent)}
+html[data-ui-studio="minimal"] .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+html[data-ui-studio="minimal"] .stat{background:transparent;border:0;text-align:center;box-shadow:none}
+}
