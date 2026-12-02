@@ -26,6 +26,16 @@
 </style>
 <style>
   .home-split{display:block;max-width:100%;margin:0 auto}
+  .anim-room{position:relative;width:100%;max-width:640px;height:300px;margin:12px auto;background:#171b39;border:1px solid #39374f;border-radius:12px;overflow:hidden}
+  .anim-floor{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(#1b1d2e,#11101d)}
+  .anim-bed,.anim-chair{position:absolute;image-rendering:pixelated;pointer-events:none}
+  .anim-bed{width:44%;left:6%;bottom:52px;animation:anim-breathe 3.2s ease-in-out infinite}
+  .anim-chair{width:28%;right:8%;bottom:52px;animation:anim-sway 4s ease-in-out infinite;transform-origin:50% 100%}
+  .anim-glow{position:absolute;left:6%;bottom:44px;width:44%;height:22px;background:radial-gradient(closest-side,#fca31166,transparent);animation:anim-glow 3.2s ease-in-out infinite}
+  @keyframes anim-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes anim-sway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(1.2deg)}}
+  @keyframes anim-glow{0%,100%{opacity:.35}50%{opacity:.8}}
+  @media (prefers-reduced-motion: reduce){.anim-bed,.anim-chair,.anim-glow{animation:none}}
   .split-scene{max-width:900px;margin:0 auto}
   .split-scene #home-scene{max-width:900px !important}
   .split-panel{display:none;margin-top:14px;text-align:left}
@@ -94,6 +104,12 @@
         <p class="hint">Nâng thiết bị để tăng thưởng mỗi ca và thu nhập thụ động. Đào tạo nhân viên để tăng thu nhập, đạt cấp 4 và cấp 7 có thêm phụ tá. Phòng mới cần đủ cấp chuyên môn.</p>
         <div class="shop" id="staff"></div>
       </aside>
+    </div>
+    <div class="anim-room" aria-hidden="true">
+      <div class="anim-floor"></div>
+      <div class="anim-glow"></div>
+      <img class="anim-bed" src="assets/clinic/obj2_bed.png" alt="">
+      <img class="anim-chair" src="assets/clinic/obj3_chair.png" alt="">
     </div>
     <h2 style="margin-top:4px">Phòng khám</h2>
     <div id="login-box" class="loginbox hidden"></div>
@@ -1944,24 +1960,8 @@ function renderBoard(box, data, note){
   if (note){ const p = document.createElement("p"); p.className = "hint"; p.textContent = note; box.appendChild(p); }
 }
 async function saveAndShowBoard(){
-  const box = document.getElementById("e-board"); if (!box) return;
-  box.textContent = "Đang cập nhật bảng xếp hạng…";
-  let note = "";
-  try {
-    const me = await fetch("/api/me", { credentials: "same-origin" });
-    if (me.ok){
-      const j = await me.json();
-      const r = await fetch("/api/scores", { method: "POST", credentials: "same-origin",
-        headers: { "content-type": "application/json", "x-csrf-token": j.csrfToken },
-        body: JSON.stringify({ mode: mode, gold: sessGold, healed: correct }) });
-      if (!r.ok){ const e = await r.json().catch(() => ({})); note = (e.error && e.error.message) || "Chưa lưu được điểm ca này."; }
-    } else note = "Đăng nhập để tên bạn xuất hiện trên bảng xếp hạng.";
-  } catch (_) { note = "Chưa kết nối được máy chủ tài khoản."; }
-  try {
-    const r = await fetch("/api/scores/top", { credentials: "same-origin" });
-    if (!r.ok) throw new Error("top");
-    renderBoard(box, await r.json(), note);
-  } catch (_) { box.textContent = note || "Chưa tải được bảng xếp hạng."; }
+  const box=document.getElementById("e-board");
+  if(box)box.textContent="Điểm ca trực và bảng vàng được lưu trên trình duyệt này.";
 }
 
 function endSession(){
@@ -2144,7 +2144,7 @@ function renderLogin(){
   const nextStreak = stats.login.last === yesterdayKey() ? stats.login.streak + 1 : 1;
   const reward = 100 + 50 * Math.min(nextStreak, 7);
   box.classList.remove("hidden");
-  box.innerHTML = `<div><b>Quà đăng nhập hôm nay: ${reward} vàng</b><small>Chuỗi ngày liên tiếp: ${nextStreak}. Ngày thứ 7 trở đi thưởng tối đa.</small></div><button class="btn" id="claim-login" type="button">Nhận</button>`;
+  box.innerHTML = `<div><b>Quà học hôm nay: ${reward} vàng</b><small>Chuỗi ngày liên tiếp: ${nextStreak}. Ngày thứ 7 trở đi thưởng tối đa.</small></div><button class="btn" id="claim-login" type="button">Nhận</button>`;
   $("#claim-login").onclick = () => {
     stats.login = { last: today, streak: nextStreak };
     gold += reward; stats.earned += reward; sfx("ok");

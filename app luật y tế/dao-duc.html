@@ -11,17 +11,20 @@
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="lyt-design.css">
   <link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="ui-studio.css?v=20261202">
+<script src="ui-studio-prefs.js?v=20261202" defer></script>
+<script src="ui-studio.js?v=20261202" data-app="ethics" defer></script>
 </head>
 <body data-lesson="dao-duc" data-chat-id="dao-duc" data-chat-name="Đạo đức">
 <nav aria-label="Chuyển khu học" style="display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 16px;border-bottom:1px solid var(--color-rule,#ddd);font-size:14px"><a href="hoc.html">Học</a><a href="index.html">Luật Y tế</a><a href="tam-quan.html">Tam quan</a><a href="triet-hoc.html">Triết học</a><a href="dao-duc.html" aria-current="page" style="font-weight:700">Đạo đức</a><a href="hoc-code/index.html">Học code</a><a href="/hoc-test/">Học kiểm thử</a></nav>
 <div class="theme-row"><label>Giao diện <select id="theme-pick" aria-label="Chọn giao diện"><option value="trang-be">Trắng & be (mặc định)</option><option value="mono">Trắng đen</option><option value="paper">Biên tập sáng</option><option value="warm">Ấm dịu</option><option value="terra">Đất nung</option><option value="plum">Mận</option><option value="sepia">Giấy cũ</option><option value="ink">Tối sắc</option></select></label></div>
 
-<main class="triet">
+<main class="triet"><div class="lesson"><nav class="toc" aria-label="Mục lục"><strong>Mục lục</strong><ol><li><a href="#s1">Phần 1. Đạo đức là gì?</a></li><li><a href="#s2">Phần 2. Ba cách tiếp cận lớn</a></li><li><a href="#s3">Phần 3. Các nguyên tắc nền tảng trong nghề y</a></li><li><a href="#s4">Phần 4. Lịch sử ngắn: vì sao có quy tắc đạo đức nghiên cứu và điều trị</a></li><li><a href="#s5">Phần 5. Sự đồng ý có thông tin</a></li><li><a href="#s6">Phần 6. Sự thật và cách báo tin xấu</a></li><li><a href="#s7">Phần 7. Bảo mật thông tin người bệnh</a></li><li><a href="#s8">Phần 8. Xung đột lợi ích</a></li><li><a href="#s9">Phần 9. Công bằng và phân bổ nguồn lực</a></li><li><a href="#s10">Phần 10. Lập luận đạo đức</a></li><li><a href="#s11">Phần 11. Tình huống thực tế để thảo luận</a></li><li><a href="#s12">Phần 12. Bài tập thực hành</a></li><li><a href="#s13">Phần 13. Ghi nhớ và tổng kết</a></li><li><a href="#s14">Lưu ý</a></li><li><a href="#s-quiz">Trắc nghiệm kiểm tra</a></li></ol></nav><div class="content">
 <p><a href="hoc.html">← Học</a></p>
 <h1>Đạo đức học và đạo đức nghề y</h1>
 <p><a class="btn" href="slides.html?lesson=dao-duc">Học dạng slide có bài tập →</a></p>
 <p>Tài liệu nhập môn cho người học về đạo đức và cách áp dụng vào nghề y. Mỗi phần có khái niệm, ví dụ, câu tự kiểm tra; các phần cuối có tình huống thực tế và bài tập thực hành. Đây là tổng quan, không thay thế quy tắc đạo đức nghề nghiệp, quy định của cơ sở khám bệnh và văn bản pháp luật hiện hành.</p>
-<nav class="toc" aria-label="Mục lục"><strong>Mục lục</strong><ol><li><a href="#s1">Phần 1. Đạo đức là gì?</a></li><li><a href="#s2">Phần 2. Ba cách tiếp cận lớn</a></li><li><a href="#s3">Phần 3. Các nguyên tắc nền tảng trong nghề y</a></li><li><a href="#s4">Phần 4. Lịch sử ngắn: vì sao có quy tắc đạo đức nghiên cứu và điều trị</a></li><li><a href="#s5">Phần 5. Sự đồng ý có thông tin</a></li><li><a href="#s6">Phần 6. Sự thật và cách báo tin xấu</a></li><li><a href="#s7">Phần 7. Bảo mật thông tin người bệnh</a></li><li><a href="#s8">Phần 8. Xung đột lợi ích</a></li><li><a href="#s9">Phần 9. Công bằng và phân bổ nguồn lực</a></li><li><a href="#s10">Phần 10. Lập luận đạo đức</a></li><li><a href="#s11">Phần 11. Tình huống thực tế để thảo luận</a></li><li><a href="#s12">Phần 12. Bài tập thực hành</a></li><li><a href="#s13">Phần 13. Ghi nhớ và tổng kết</a></li><li><a href="#s14">Lưu ý</a></li><li><a href="#s-quiz">Trắc nghiệm kiểm tra</a></li></ol></nav>
+
 <hr>
 <h2 id="s1">Phần 1. Đạo đức là gì?</h2>
 <p><strong>Khái niệm.</strong> Đạo đức là những chuẩn mực mà một cộng đồng dùng để phân biệt điều nên làm với điều không nên làm, và điều đúng với điều sai trong quan hệ giữa người với người.</p>
@@ -237,7 +240,7 @@
 </div>
 <div class="feedback qz-fb" style="display:none"><div class="hd"></div><p><em>Giải thích:</em> Người bệnh có quyền tiếp cận thông tin về bệnh của mình, nhưng cần làm theo quy trình và bảo vệ thông tin của người khác trong hồ sơ (Tình huống D, Phần 11).</p></div>
 </div>
-</main>
+</div></div></main>
 <script src="js/icons.js"></script>
 <script src="js/theme.js"></script>
 <script src="js/lesson-frames.js"></script>
